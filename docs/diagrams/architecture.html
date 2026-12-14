@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adhithi Thozhilali: System Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; font-family: Inter, sans-serif; background: #f6f7f4; color: #1d2421; }
+  .page { padding: 32px 40px; height: 100%; display: flex; flex-direction: column; gap: 14px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+  h1 span { color: #1f7a4d; }
+  .sub { font-size: 17px; color: #59635e; }
+  .main { flex: 1; display: grid; grid-template-columns: 1fr 400px; gap: 22px; }
+  .col { display: flex; flex-direction: column; gap: 0; }
+  .band { border-radius: 14px; padding: 12px 16px; display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; }
+  .label { font-size: 14px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; line-height: 1.35; }
+  .label small { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .8; margin-top: 3px; }
+  .row { display: grid; gap: 10px; }
+  .box { background: #fff; border-radius: 9px; padding: 11px 13px; font-size: 16.5px; height: 100%; display: flex; flex-direction: column; justify-content: center; font-weight: 600; line-height: 1.25; border: 1.5px solid rgba(0,0,0,.08); }
+  .box em { display: block; font-style: normal; font-weight: 400; font-size: 13.5px; color: #59635e; margin-top: 4px; }
+  .arrow { height: 26px; display: flex; justify-content: center; align-items: center; }
+  .arrow svg { width: 40px; height: 26px; }
+
+  .users, .fe, .data { flex: 1; } .svc { flex: 1.8; } .band .row { align-self: stretch; } .band .row.c { }
+  .users { background: #e7eef9; } .users .label { color: #2b5797; }
+  .fe { background: #e3f1ea; } .fe .label { color: #1f7a4d; }
+  .gw { background: #1d2421; color: #fff; grid-template-columns: 150px 1fr; }
+  .gw .label { color: #9fe3bf; }
+  .gw .txt { font-size: 17px; font-weight: 600; }
+  .gw .txt span { font-weight: 400; opacity: .75; }
+  .svc { background: #fdf0dc; } .svc .label { color: #a35a00; }
+  .svc .box.key { border-color: #e39b3a; background: #fff8ec; }
+  .q { background: #efe9f7; } .q .label { color: #6a3fa0; }
+  .q .txt { font-size: 16px; font-weight: 600; }
+  .q .txt span { font-weight: 400; color: #59635e; }
+  .data { background: #e9ecef; } .data .label { color: #3d4a55; }
+  .data .box.vault { border-color: #c0392b; }
+
+  .ext { background: #fff; border: 2px dashed #7a8a83; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 9px; position: relative; }
+  .ext h2 { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: #3d4a55; }
+  .ext .note { font-size: 13px; color: #59635e; margin-bottom: 4px; line-height: 1.35; }
+  .adp { flex: 1; border-radius: 9px; padding: 8px 12px; background: #f6f7f4; border: 1.5px solid rgba(0,0,0,.08); font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .adp em { display: block; font-style: normal; font-weight: 400; font-size: 13px; color: #59635e; margin-top: 2px; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 99px; white-space: nowrap; }
+  .tag.mock { background: #fde2c4; color: #8a4b00; }
+  .legend { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: #59635e; }
+  .connector { position: absolute; left: -24px; top: 63%; width: 24px; height: 2px; background: #7a8a83; }
+  .connector::before { content: ""; position: absolute; left: -2px; top: -5px; border: 6px solid transparent; border-right: 8px solid #7a8a83; border-left: 0; }
+
+  .seed { background: #1f7a4d; color: #fff; border-radius: 14px; padding: 14px 16px; }
+  .seed h3 { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: #bff0d5; margin-bottom: 6px; }
+  .seed p { font-size: 13.5px; line-height: 1.45; }
+
+  footer { display: flex; justify-content: space-between; font-size: 13px; color: #59635e; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1><span>Adhithi Thozhilali</span>: System Architecture</h1>
+    <div class="sub">Verified guest-worker registry &amp; direct-hiring platform for Kerala · Prototype</div>
+  </header>
+
+  <div class="main">
+    <div class="col">
+      <!-- USERS -->
+      <div class="band users">
+        <div class="label">Users</div>
+        <div class="row" style="grid-template-columns: repeat(6, 1fr);">
+          <div class="box">Guest Worker<em>from other states</em></div>
+          <div class="box">Citizen Hirer<em>homes, shops, farms</em></div>
+          <div class="box">Govt Agency<em>LSG · PSU · Depts</em></div>
+          <div class="box">Kerala Police<em>station-level officers</em></div>
+          <div class="box">Labour Dept<em>grievance officers</em></div>
+          <div class="box">Admin<em>roles, master data</em></div>
+        </div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 40 26"><path d="M20 2v16M12 12l8 9 8-9" stroke="#59635e" stroke-width="2.5" fill="none"/></svg></div>
+
+      <!-- FRONTEND -->
+      <div class="band fe">
+        <div class="label">Frontend<small>Next.js · TypeScript · PWA · multilingual</small></div>
+        <div class="row" style="grid-template-columns: repeat(6, 1fr);">
+          <div class="box">Worker App<em>register, jobs, wages · voice help</em></div>
+          <div class="box">Hirer Portal<em>map search, filters, book, pay</em></div>
+          <div class="box">Agency Portal<em>bulk work orders, DBT</em></div>
+          <div class="box">Police Console<em>verify queue, QR scan</em></div>
+          <div class="box">Labour Dashboard<em>grievances, wages, analytics</em></div>
+          <div class="box">Assisted Channels<em>Akshaya centres · SMS · IVR</em></div>
+        </div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 40 26"><path d="M20 2v16M12 12l8 9 8-9" stroke="#59635e" stroke-width="2.5" fill="none"/></svg></div>
+
+      <!-- GATEWAY -->
+      <div class="band gw">
+        <div class="label">API Gateway</div>
+        <div class="txt">FastAPI REST /api/v1 &nbsp;·&nbsp; Mobile-OTP login + JWT &nbsp;·&nbsp; Role-based access <span>(worker · hirer · agency · police · labour · admin)</span> &nbsp;·&nbsp; Rate limiting &nbsp;·&nbsp; Audit</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 40 26"><path d="M20 2v16M12 12l8 9 8-9" stroke="#59635e" stroke-width="2.5" fill="none"/></svg></div>
+
+      <!-- SERVICES -->
+      <div class="band svc">
+        <div class="label">Backend Modules<small>Python · FastAPI modular monolith</small></div>
+        <div class="row" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="box">Identity &amp; Auth<em>OTP, JWT, RBAC</em></div>
+          <div class="box">Worker Registry<em>profile, skills, languages</em></div>
+          <div class="box key">Verification Engine<em>eKYC → police → home state → Work Card QR</em></div>
+          <div class="box key">Discovery &amp; Geo-Match<em>near me · skill · gender · rating</em></div>
+          <div class="box">Jobs &amp; Booking<em>requests, offers, work orders</em></div>
+          <div class="box key">Wage &amp; Payments<em>direct to worker · min-wage floor</em></div>
+          <div class="box">Attendance &amp; Ratings<em>QR check-in, work history</em></div>
+          <div class="box key">Grievance Cell<em>tickets, SLA, escalation</em></div>
+          <div class="box">Notifications<em>SMS · WhatsApp · push · IVR</em></div>
+          <div class="box">Audit &amp; Analytics<em>dashboards, access log</em></div>
+        </div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 40 26"><path d="M20 2v16M12 12l8 9 8-9" stroke="#59635e" stroke-width="2.5" fill="none"/></svg></div>
+
+      <!-- QUEUE -->
+      <div class="band q">
+        <div class="label">Async Jobs</div>
+        <div class="txt">Celery workers + Redis queue <span>· background verification calls · notifications · yearly re-verification · payout retries</span></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 40 26"><path d="M20 2v16M12 12l8 9 8-9" stroke="#59635e" stroke-width="2.5" fill="none"/></svg></div>
+
+      <!-- DATA -->
+      <div class="band data">
+        <div class="label">Data Layer</div>
+        <div class="row" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="box">PostgreSQL + PostGIS<em>core records · geo search</em></div>
+          <div class="box vault">Aadhaar Data Vault<em>encrypted · tokenised · police-only</em></div>
+          <div class="box">Object Storage<em>photos, documents (encrypted)</em></div>
+          <div class="box">Redis<em>OTP · cache · queue</em></div>
+          <div class="box">Audit Log<em>append-only · who viewed what</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col" style="gap: 16px;">
+      <div class="ext" style="flex: 1;">
+        <div class="connector"></div>
+        <h2>External Integrations · Adapter Layer</h2>
+        <div class="note">Every external system sits behind one interface. The prototype uses mocks; the pilot swaps in the real APIs with no other code change.</div>
+        <div class="adp"><div>UIDAI Aadhaar eKYC<em>identity proof</em></div><span class="tag mock">MOCK → REAL</span></div>
+        <div class="adp"><div>CCTNS / ICJS<em>crime-record check (Police)</em></div><span class="tag mock">MOCK → REAL</span></div>
+        <div class="adp"><div>Home-State Police<em>origin verification</em></div><span class="tag mock">MOCK → REAL</span></div>
+        <div class="adp"><div>e-Shram<em>national unorganised worker DB</em></div><span class="tag mock">MOCK → REAL</span></div>
+        <div class="adp"><div>NPCI UPI · Bank · PFMS DBT<em>direct wage payout</em></div><span class="tag mock">MOCK → REAL</span></div>
+        <div class="adp"><div>SMS · WhatsApp · IVR<em>alerts in worker's language</em></div><span class="tag mock">MOCK → REAL</span></div>
+        <div class="adp"><div>Maps (OpenStreetMap)<em>location &amp; distance</em></div><span class="tag" style="background:#d4f0e0;color:#1f7a4d;">REAL</span></div>
+      </div>
+      <div class="seed">
+        <h3>Prototype data</h3>
+        <p>Python Faker seed: ~2,000 fake workers in 14 districts (more in Ernakulam / Perumbavoor), 300 hirers, 20 agencies, 50 police stations, past jobs, ratings &amp; grievances. No real Aadhaar or personal data.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>Hirers see masked Aadhaar (XXXX-XXXX-1234) + "Police-verified" status · full eKYC &amp; case details visible only to police · DPDP Act 2023 compliant</div>
+    <div>Prototype: docker compose · Production: Kerala State Data Centre / MeghRaj</div>
+  </footer>
+</div>
+</body>
+</html>
