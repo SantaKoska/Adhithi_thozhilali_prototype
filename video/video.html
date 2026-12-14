@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adhithi Thozhilali: Architecture Video</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --g: #1f7a4d; --g2: #2fa36a; --dk: #0e2419; --ink: #1d2421; --mut: #5b6660; --bg: #f6f7f4; --am: #e8912d; --rd: #c8443a; --bl: #2b5797; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: Inter, "Noto Color Emoji", sans-serif; color: var(--ink); }
+.scene { position: absolute; inset: 0; background: var(--bg); opacity: 0; overflow: hidden; }
+.stage { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.dark { background: radial-gradient(ellipse at 30% 30%, #17402c 0%, #0b1d14 70%); color: #fff; }
+[data-at] { opacity: 0; }
+.abs { position: absolute; }
+.h1 { font-size: 76px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; }
+.h2 { font-size: 54px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+.kicker { font-size: 20px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--g); }
+.dark .kicker { color: #8fe0b4; }
+.card { background: #fff; border-radius: 22px; box-shadow: 0 10px 40px rgba(20,40,30,.10), 0 1px 3px rgba(0,0,0,.06); }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 99px; font-weight: 700; font-size: 20px; }
+.pill.ok { background: #dcf3e6; color: var(--g); }
+.pill.warn { background: #fde7cc; color: #8a4b00; }
+.pill.bad { background: #f9dcd8; color: var(--rd); }
+.icon { width: 84px; height: 84px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 44px; flex: none; }
+.brand { position: absolute; right: 48px; bottom: 22px; font-size: 18px; font-weight: 600; color: var(--mut); letter-spacing: .3px; z-index: 50; }
+.brand b { color: var(--g); }
+#progress { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--g2); z-index: 60; }
+
+/* phone */
+.phone { position: absolute; width: 400px; height: 800px; border-radius: 54px; background: #111; padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+.phone .scr { position: relative; width: 100%; height: 100%; border-radius: 40px; background: #fff; overflow: hidden; }
+.phone .notch { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 110px; height: 28px; background: #111; border-radius: 20px; z-index: 5; }
+.pscreen { position: absolute; inset: 0; padding: 70px 26px 26px; }
+.pbar { font-size: 15px; font-weight: 700; color: var(--g); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+.ptitle { font-size: 28px; font-weight: 800; margin-bottom: 22px; line-height: 1.15; }
+.lang { border: 2px solid #e3e7e4; border-radius: 16px; padding: 14px 18px; font-size: 22px; font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; }
+.lang.sel { border-color: var(--g); background: #ecf8f1; }
+.chip { display: inline-block; padding: 10px 16px; border-radius: 99px; background: #eef1ef; font-size: 18px; font-weight: 600; margin: 0 8px 10px 0; }
+.chip.sel { background: var(--g); color: #fff; }
+.btn { background: var(--g); color: #fff; border-radius: 16px; padding: 18px; text-align: center; font-weight: 700; font-size: 22px; }
+
+/* browser */
+.browser { position: absolute; border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 20px 60px rgba(20,40,30,.16); }
+.browser .bar { height: 50px; background: #eceeec; display: flex; align-items: center; gap: 9px; padding: 0 20px; }
+.browser .bar i { width: 14px; height: 14px; border-radius: 50%; background: #d0d4d1; display: block; }
+.browser .url { margin-left: 18px; background: #fff; border-radius: 8px; padding: 6px 16px; font-size: 16px; color: var(--mut); width: 560px; }
+
+.row { display: flex; align-items: center; }
+.check { width: 46px; height: 46px; border-radius: 50%; background: var(--g); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; flex: none; }
+.tag { font-size: 15px; font-weight: 800; padding: 5px 11px; border-radius: 99px; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<div id="root">
+
+<!-- ============ S1: OPENING ============ -->
+<section class="scene dark" id="s1"><div class="stage">
+  <div class="abs" style="left:130px; top:200px; width:1000px;">
+    <div class="kicker" data-at="0" data-a="up">Kerala today</div>
+    <div data-at="0.02" data-a="up" style="margin-top:28px; font-size:34px; color:#cfe9da; font-weight:500;">An estimated</div>
+    <div data-at="0.04" data-a="up" style="font-size:190px; font-weight:900; letter-spacing:-6px; line-height:1; color:#fff;"><span data-count="30" data-cdur="2.2">0</span> lakh<span style="color:#8fe0b4">+</span></div>
+    <div data-at="0.12" data-a="up" style="font-size:44px; font-weight:700;">guest workers from other states</div>
+    <div class="row" style="gap:18px; margin-top:54px;">
+      <span class="pill" data-at="0.36" data-a="pop" style="background:rgba(255,255,255,.12); color:#fff;">🏠 build our homes</span>
+      <span class="pill" data-at="0.42" data-a="pop" style="background:rgba(255,255,255,.12); color:#fff;">🌾 work our farms</span>
+      <span class="pill" data-at="0.48" data-a="pop" style="background:rgba(255,255,255,.12); color:#fff;">🏙️ run our cities</span>
+    </div>
+    <div data-at="0.66" data-a="up" style="margin-top:70px; font-size:58px; font-weight:800; color:#ffcf8a;">But who are they?</div>
+  </div>
+  <svg class="abs" id="kmap1" style="left:1240px; top:90px;" width="560" height="900" viewBox="-20 -20 460 760"></svg>
+  <div class="abs" data-at="0.15" data-a="fade" style="left:1250px; top:960px; font-size:16px; color:#8fb8a2;">Illustrative map · dots = guest-worker concentration</div>
+</div></section>
+
+<!-- ============ S2: PROBLEM ============ -->
+<section class="scene" id="s2"><div class="stage">
+  <div class="abs" style="left:110px; top:80px;">
+    <div class="kicker" data-at="0" data-a="up" style="color:var(--rd)">The problem</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">Hiring blind, and workers exploited</div>
+  </div>
+  <div class="abs" style="left:110px; top:270px; width:760px; display:flex; flex-direction:column; gap:26px;">
+    <div class="card row" data-at="0.03" data-a="left" style="padding:28px; gap:26px;">
+      <div class="icon" style="background:#f9e6e3;">🪪</div>
+      <div><div style="font-size:32px; font-weight:800;">Who is this person?</div><div style="font-size:23px; color:var(--mut); margin-top:6px;">No ID · no address · no history</div></div>
+    </div>
+    <div class="card row" data-at="0.2" data-a="left" style="padding:28px; gap:26px;">
+      <div class="icon" style="background:#f9e6e3;">⚠️</div>
+      <div><div style="font-size:32px; font-weight:800;">Criminal record?</div><div style="font-size:23px; color:var(--mut); margin-top:6px;">No way for a family to know</div></div>
+    </div>
+    <div class="card row" data-at="0.32" data-a="left" style="padding:28px; gap:26px;">
+      <div class="icon" style="background:#e7eef9;">👮</div>
+      <div><div style="font-size:32px; font-weight:800;">Who works where?</div><div style="font-size:23px; color:var(--mut); margin-top:6px;">Police have no visibility</div></div>
+    </div>
+  </div>
+  <div class="card abs" data-at="0.42" data-a="up" style="left:950px; top:270px; width:860px; height:560px; padding:44px;">
+    <div class="kicker" style="color:var(--am)">Today: the middleman's cut</div>
+    <div class="row" style="margin-top:50px; justify-content:space-between;">
+      <div style="text-align:center;" data-at="0.47" data-a="pop"><div class="icon" style="background:#e7eef9; margin:0 auto;">🧑‍💼</div><div style="font-size:22px; color:var(--mut); margin-top:12px;">Hirer pays</div><div style="font-size:52px; font-weight:900;">₹1,200</div></div>
+      <div style="font-size:50px; color:#c9cfcb;" data-at="0.52" data-a="fade">→</div>
+      <div style="text-align:center;" data-at="0.56" data-a="pop"><div class="icon" style="background:#f9e6e3; margin:0 auto;">🕴️</div><div style="font-size:22px; color:var(--mut); margin-top:12px;">Agent keeps</div><div style="font-size:52px; font-weight:900; color:var(--rd);">₹300–400</div></div>
+      <div style="font-size:50px; color:#c9cfcb;" data-at="0.62" data-a="fade">→</div>
+      <div style="text-align:center;" data-at="0.66" data-a="pop"><div class="icon" style="background:#fdf0dc; margin:0 auto;">👷</div><div style="font-size:22px; color:var(--mut); margin-top:12px;">Worker gets</div><div style="font-size:52px; font-weight:900; color:var(--am);">~₹800</div></div>
+    </div>
+    <div data-at="0.72" data-a="up" style="margin-top:60px; height:26px; border-radius:13px; background:#eef1ef; overflow:hidden; display:flex;">
+      <div style="width:70%; background:var(--am);"></div><div style="width:30%; background:var(--rd);"></div>
+    </div>
+    <div data-at="0.72" data-a="fade" class="row" style="justify-content:space-between; font-size:20px; color:var(--mut); margin-top:10px;"><span>Worker's share</span><span style="color:var(--rd); font-weight:700;">Lost to middleman: up to 30%</span></div>
+  </div>
+  <div class="abs row" data-at="0.86" data-a="up" style="left:110px; top:880px; width:1700px; gap:22px; background:#1d2421; color:#fff; border-radius:20px; padding:26px 34px;">
+    <span style="font-size:36px;">📭</span><span style="font-size:30px; font-weight:700;">When something goes wrong, neither side has anyone to complain to.</span>
+  </div>
+</div></section>
+
+<!-- ============ S3: SOLUTION ============ -->
+<section class="scene dark" id="s3"><div class="stage">
+  <div class="abs" style="left:0; right:0; top:150px; text-align:center;">
+    <div class="kicker" data-at="0" data-a="up">The solution</div>
+    <div data-at="0.02" data-a="scale" style="font-size:120px; font-weight:900; letter-spacing:-3px; margin-top:16px;">Adhithi <span style="color:#8fe0b4">Thozhilali</span></div>
+    <div data-at="0.08" data-a="up" style="font-size:36px; color:#cfe9da; margin-top:12px;">One government-backed portal for every guest worker in Kerala</div>
+  </div>
+  <div class="abs row" style="left:130px; right:130px; top:560px; justify-content:space-between;">
+    <div class="step3" data-at="0.2" data-a="up"><div class="icon" style="background:rgba(255,255,255,.12); margin:0 auto;">📝</div><div>Register</div><small>every guest worker</small></div>
+    <div class="arr3" data-at="0.3" data-a="fade">→</div>
+    <div class="step3" data-at="0.36" data-a="up"><div class="icon" style="background:rgba(255,255,255,.12); margin:0 auto;">🛡️</div><div>Police verify</div><small>Kerala Police</small></div>
+    <div class="arr3" data-at="0.5" data-a="fade">→</div>
+    <div class="step3" data-at="0.56" data-a="up"><div class="icon" style="background:rgba(255,255,255,.12); margin:0 auto;">🪪</div><div>Work Card</div><small>digital · QR code</small></div>
+    <div class="arr3" data-at="0.7" data-a="fade">→</div>
+    <div class="step3" data-at="0.76" data-a="up"><div class="icon" style="background:#2fa36a; margin:0 auto;">🤝</div><div>Hired directly</div><small>citizens &amp; govt agencies</small></div>
+  </div>
+  <style>
+    .step3 { text-align:center; width:330px; font-size:36px; font-weight:800; }
+    .step3 > div:nth-child(2) { margin-top:22px; }
+    .step3 small { display:block; font-size:21px; font-weight:500; color:#9fc9b2; margin-top:8px; }
+    .arr3 { font-size:56px; color:#5c8f74; margin-top:-60px; }
+  </style>
+</div></section>
+
+<!-- ============ S4: WORKER JOURNEY ============ -->
+<section class="scene" id="s4"><div class="stage">
+  <div class="abs" style="left:110px; top:90px;">
+    <div class="kicker" data-at="0" data-a="up">Step 1 · Worker registration</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">In their own language,<br>on their own phone</div>
+  </div>
+  <div class="phone" data-at="0.02" data-a="up" style="left:230px; top:270px; height:770px;">
+    <div class="scr"><div class="notch"></div>
+      <div class="pscreen" id="ps-lang">
+        <div class="pbar">Adhithi Thozhilali</div>
+        <div class="ptitle">Choose your language</div>
+        <div class="lang">हिन्दी <span>Hindi</span></div>
+        <div class="lang" id="lang-bn">বাংলা <span>Bengali</span></div>
+        <div class="lang">ଓଡ଼ିଆ <span>Odia</span></div>
+        <div class="lang">অসমীয়া <span>Assamese</span></div>
+        <div class="lang">தமிழ் <span>Tamil</span></div>
+        <div class="lang">മലയാളം <span>Malayalam</span></div>
+        <div class="row" style="gap:10px; margin-top:6px; color:var(--g); font-weight:700; font-size:18px;">🔊 Voice help on</div>
+      </div>
+      <div class="pscreen" id="ps-kyc" style="opacity:0; background:#fff;">
+        <div class="pbar">Verify identity</div>
+        <div class="ptitle">Mobile OTP</div>
+        <div class="row" style="gap:10px; margin-bottom:26px;">
+          <div class="otp">4</div><div class="otp">8</div><div class="otp">2</div><div class="otp">1</div><div class="otp">7</div><div class="otp">3</div>
+        </div>
+        <div class="ptitle" style="margin-bottom:14px;">Aadhaar eKYC</div>
+        <div class="lang sel" style="font-size:20px;">XXXX XXXX 4821 <span style="color:var(--g)">✓ Verified</span></div>
+        <div class="ptitle" style="margin:22px 0 12px;">Skills</div>
+        <div><span class="chip sel">Cleaning</span><span class="chip">Construction</span><span class="chip sel">Cooking</span><span class="chip">Plumbing</span><span class="chip">Farm work</span><span class="chip">Painting</span></div>
+        <div style="font-size:18px; color:var(--mut); margin:10px 0 0;">📍 Home: Murshidabad, West Bengal<br>📍 Kerala: Perumbavoor, Ernakulam</div>
+      </div>
+    </div>
+  </div>
+  <style>.otp { width:48px; height:58px; border-radius:12px; background:#eef1ef; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800; }</style>
+  <div class="abs" style="left:760px; top:320px; width:1050px; display:flex; flex-direction:column; gap:22px;">
+    <div class="card row" data-at="0.04" data-a="right" style="padding:26px 30px; gap:24px;"><div class="icon" style="background:#e3f1ea;">📱</div><div style="font-size:30px; font-weight:700;">Own phone · own language · voice help<div style="font-size:21px; color:var(--mut); font-weight:500; margin-top:4px;">Hindi, Bengali, Odia, Assamese, Tamil, Malayalam</div></div></div>
+    <div class="card row" data-at="0.27" data-a="right" style="padding:26px 30px; gap:24px;"><div class="icon" style="background:#fdf0dc;">🏢</div><div style="font-size:30px; font-weight:700;">Or assisted registration<div style="font-size:21px; color:var(--mut); font-weight:500; margin-top:4px;">Akshaya centres · labour camps · railway station help-desks</div></div></div>
+    <div class="card row" data-at="0.57" data-a="right" style="padding:26px 30px; gap:24px;"><div class="icon" style="background:#e7eef9;">🔐</div><div style="font-size:30px; font-weight:700;">Mobile OTP + Aadhaar eKYC<div style="font-size:21px; color:var(--mut); font-weight:500; margin-top:4px;">Identity confirmed with UIDAI</div></div></div>
+    <div class="card row" data-at="0.72" data-a="right" style="padding:26px 30px; gap:24px;"><div class="icon" style="background:#efe9f7;">🧰</div><div style="font-size:30px; font-weight:700;">Skills, languages, addresses<div style="font-size:21px; color:var(--mut); font-weight:500; margin-top:4px;">Home-state address + Kerala address</div></div></div>
+  </div>
+</div></section>
+
+<!-- ============ S5: POLICE VERIFICATION ============ -->
+<section class="scene" id="s5"><div class="stage">
+  <div class="abs" style="left:110px; top:80px;">
+    <div class="kicker" data-at="0" data-a="up" style="color:var(--bl)">Step 2 · Police verification</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">Verified before anyone can hire</div>
+  </div>
+  <div class="card abs" data-at="0.02" data-a="up" style="left:110px; top:260px; width:880px; height:640px; padding:36px; overflow:hidden;">
+    <div class="row" style="justify-content:space-between;">
+      <div><div style="font-size:16px; font-weight:700; letter-spacing:2px; color:var(--bl); text-transform:uppercase;">Police Console</div><div style="font-size:30px; font-weight:800; margin-top:4px;">Perumbavoor Police Station</div></div>
+      <span class="pill" style="background:#e7eef9; color:var(--bl);">Queue · 14</span>
+    </div>
+    <div data-at="0.06" data-a="left" class="row" style="margin-top:28px; background:#f2f6fc; border:2px solid #b9cbe8; border-radius:16px; padding:18px 22px; gap:18px;">
+      <div class="avatar">RM</div>
+      <div style="flex:1;"><div style="font-size:26px; font-weight:800;">Rahul Mondal, 27</div><div style="font-size:19px; color:var(--mut);">Murshidabad, WB → Perumbavoor · Cleaning, Cooking</div></div>
+      <span class="pill warn" data-out="0.5">New</span>
+    </div>
+    <div style="margin-top:34px; display:flex; flex-direction:column; gap:22px;">
+      <div class="row vrow" data-at="0.1" data-a="left"><div class="check">✓</div><div><b>Aadhaar eKYC matched</b><span>UIDAI · name, photo, DOB</span></div></div>
+      <div class="row vrow" data-at="0.27" data-a="left"><div class="check">✓</div><div><b>CCTNS crime records: clear</b><span>Kerala Police · ICJS network</span></div></div>
+      <div class="row vrow" data-at="0.42" data-a="left"><div class="check">✓</div><div><b>Home-state police: confirmed</b><span>West Bengal Police · verification request</span></div></div>
+    </div>
+    <div class="btn" data-at="0.5" data-a="pop" style="margin-top:40px; font-size:26px;">Approve · issue Work Card</div>
+  </div>
+  <style>
+    .avatar { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,#c9a27c,#8d6748); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:24px; flex:none; }
+    .vrow { gap:20px; } .vrow b { display:block; font-size:26px; } .vrow span { font-size:19px; color:var(--mut); }
+  </style>
+  <div class="abs" data-at="0.55" data-a="scale" style="left:1080px; top:260px; width:730px; height:470px; border-radius:28px; background:linear-gradient(135deg,#1f7a4d,#0e3d27); color:#fff; padding:36px; box-shadow:0 30px 70px rgba(15,60,40,.35);">
+    <div class="row" style="justify-content:space-between;"><div style="font-size:18px; font-weight:700; letter-spacing:3px; color:#9fe3bf;">GOVT. OF KERALA · WORK CARD</div><div style="font-size:18px; color:#cfe9da;">ID AT-EKM-024817</div></div>
+    <div class="row" style="gap:30px; margin-top:30px; align-items:flex-start;">
+      <div style="width:150px; height:180px; border-radius:16px; background:linear-gradient(160deg,#d9b48f,#8d6748); display:flex; align-items:flex-end; justify-content:center; font-size:110px; overflow:hidden;">👨🏽</div>
+      <div style="flex:1;">
+        <div style="font-size:36px; font-weight:800;">Rahul Mondal</div>
+        <div style="font-size:20px; color:#cfe9da; margin-top:6px;">From: Murshidabad, West Bengal</div>
+        <div style="font-size:20px; color:#cfe9da;">Aadhaar: XXXX XXXX 4821</div>
+        <div style="font-size:20px; color:#cfe9da;">Skills: Cleaning · Cooking</div>
+        <div class="pill" style="background:#fff; color:var(--g); margin-top:16px; font-size:19px;">✓ Police verified</div>
+      </div>
+      <svg id="qr" width="150" height="150" style="background:#fff; border-radius:12px; padding:8px;"></svg>
+    </div>
+    <div style="position:absolute; left:36px; bottom:28px; font-size:19px; color:#cfe9da;">Valid till <b style="color:#fff">Dec 2027</b></div>
+    <div id="scanbeam" style="position:absolute; right:30px; top:150px; width:170px; height:6px; background:#ffcf4a; box-shadow:0 0 18px #ffcf4a; border-radius:3px; opacity:0;"></div>
+  </div>
+  <div class="abs card row" data-at="0.74" data-a="up" style="left:1080px; top:770px; width:730px; padding:26px 30px; gap:22px;">
+    <div class="icon" style="background:#dcf3e6;">📷</div>
+    <div style="flex:1;"><div style="font-size:28px; font-weight:800;">Scan the QR: anyone, anytime</div><div style="font-size:20px; color:var(--mut);">Hirer or police on patrol sees live status</div></div>
+    <span class="pill ok" style="font-size:24px;">VERIFIED</span>
+  </div>
+  <div class="abs pill warn" data-at="0.93" data-a="pop" style="left:1540px; top:200px; font-size:22px;">🔁 Renewed every year</div>
+</div></section>
+
+<!-- ============ S6: HIRING ============ -->
+<section class="scene" id="s6"><div class="stage">
+  <div class="abs" style="left:110px; top:60px;">
+    <div class="kicker" data-at="0" data-a="up">Step 3 · Hire directly</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:8px; font-size:48px;">"I need someone to clean my house today"</div>
+  </div>
+  <div class="browser" data-at="0.03" data-a="up" style="left:110px; top:220px; width:1700px; height:800px;">
+    <div class="bar"><i></i><i></i><i></i><div class="url">adhithi.kerala.gov.in/hire</div></div>
+    <div style="position:relative; height:750px;">
+      <div class="row" style="position:absolute; left:30px; top:26px; right:30px; gap:16px;">
+        <div style="flex:1; border:2px solid #d5dbd7; border-radius:14px; padding:16px 22px; font-size:24px; font-weight:500; height:64px;">🔍 <span id="typed"></span><span id="caret" style="color:var(--g)">|</span></div>
+        <div class="row" style="gap:10px;" data-at="0.3" data-a="fade">
+          <span class="chip" style="margin:0;">Any</span><span class="chip sel" style="margin:0;">♀ Female</span><span class="chip" style="margin:0;">♂ Male</span>
+        </div>
+      </div>
+      <div id="map6" style="position:absolute; left:30px; top:116px; width:1000px; height:610px; border-radius:16px; overflow:hidden; background:#eef0e8;">
+        <svg width="1000" height="610" id="mapsvg"></svg>
+      </div>
+      <div class="abs" data-at="0.56" data-a="right" style="left:1060px; top:116px; width:610px; height:610px; border:2px solid #e3e7e4; border-radius:18px; padding:30px;">
+        <div class="row" style="gap:20px;">
+          <div style="width:96px; height:96px; border-radius:50%; background:linear-gradient(160deg,#e3b98f,#9a6b48); display:flex; align-items:flex-end; justify-content:center; font-size:72px; overflow:hidden;">👩🏽</div>
+          <div><div style="font-size:32px; font-weight:800;">Anjali Das</div><div style="font-size:20px; color:var(--mut);">House cleaning · 1.8 km away</div><div style="font-size:22px; color:#d18b00; font-weight:700; margin-top:2px;">★ 4.7 <span style="color:var(--mut); font-weight:500;">· 63 jobs</span></div></div>
+        </div>
+        <div style="margin-top:26px; display:flex; flex-direction:column; gap:14px;">
+          <div class="prow" data-at="0.62" data-a="left"><span class="pill ok">✓ Aadhaar verified</span><span class="m">XXXX XXXX 7310</span></div>
+          <div class="prow" data-at="0.68" data-a="left"><span class="pill ok">✓ Police verified</span><span class="m">Kochi City · Dec 2026</span></div>
+          <div class="prow" data-at="0.74" data-a="left"><span class="pill" style="background:#eef1ef;">🗣 Languages</span><span class="m">Bengali, Hindi, some Malayalam</span></div>
+          <div class="prow" data-at="0.8" data-a="left"><span class="pill" style="background:#eef1ef;">📋 Work history</span><span class="m">2 yrs on platform · 0 complaints</span></div>
+        </div>
+        <div class="btn" id="bookbtn" data-at="0.88" data-a="pop" style="position:absolute; left:30px; right:30px; bottom:30px; font-size:26px;">Book for today · ₹1,200</div>
+      </div>
+      <div class="abs card row" data-at="0.94" data-a="pop" style="left:1100px; top:30px; padding:16px 24px; gap:14px; z-index:5; border:2px solid var(--g);">
+        <div class="check" style="width:40px; height:40px; font-size:22px;">✓</div><div style="font-size:22px; font-weight:700;">Anjali accepted your job</div>
+      </div>
+    </div>
+  </div>
+  <style>.prow { display:flex; align-items:center; gap:16px; } .prow .m { font-size:20px; color:var(--mut); }</style>
+</div></section>
+
+<!-- ============ S7: GOVT AGENCIES ============ -->
+<section class="scene" id="s7"><div class="stage">
+  <div class="abs" style="left:110px; top:80px;">
+    <div class="kicker" data-at="0" data-a="up">Government agencies</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">Daily-wage hiring at scale</div>
+  </div>
+  <div class="card abs" data-at="0.08" data-a="left" style="left:110px; top:270px; width:620px; padding:36px;">
+    <div style="font-size:16px; font-weight:700; letter-spacing:2px; color:var(--am); text-transform:uppercase;">Work order #WO-1182</div>
+    <div style="font-size:34px; font-weight:800; margin-top:10px;">Kakkanad Municipality</div>
+    <div style="font-size:24px; color:var(--mut); margin-top:6px;">Drain cleaning · Ward 12–18</div>
+    <div class="row" style="gap:16px; margin-top:26px;"><span class="pill warn">👷 40 workers</span><span class="pill warn">📅 10 days</span></div>
+    <div class="row" style="gap:16px; margin-top:14px;"><span class="pill" style="background:#eef1ef;">₹ Daily wage · DBT</span></div>
+  </div>
+  <div class="card abs" data-at="0.3" data-a="up" style="left:790px; top:270px; width:1020px; padding:34px;">
+    <div class="row" style="justify-content:space-between;"><div style="font-size:26px; font-weight:800;">Team: verified workers nearby</div><span class="pill ok" id="teamcount">0 / 40</span></div>
+    <div id="team" style="display:grid; grid-template-columns:repeat(10,1fr); gap:12px; margin-top:24px;"></div>
+  </div>
+  <div class="card abs row" data-at="0.62" data-a="up" style="left:790px; top:720px; width:490px; padding:28px; gap:20px;">
+    <div class="icon" style="background:#e7eef9;">🗓️</div><div><div style="font-size:26px; font-weight:800;">Daily attendance</div><div style="font-size:20px; color:var(--mut);">QR check-in at site</div></div>
+  </div>
+  <div class="card abs row" data-at="0.8" data-a="up" style="left:1320px; top:720px; width:490px; padding:28px; gap:20px; border:3px solid var(--g);">
+    <div class="icon" style="background:#dcf3e6;">🏦</div><div><div style="font-size:26px; font-weight:800;">Wages paid via DBT</div><div style="font-size:20px; color:var(--mut);">Direct benefit transfer</div></div>
+  </div>
+</div></section>
+
+<!-- ============ S8: NO MIDDLEMEN ============ -->
+<section class="scene" id="s8"><div class="stage">
+  <div class="abs" style="left:0; right:0; top:80px; text-align:center;">
+    <div class="kicker" data-at="0" data-a="up">Fair wages</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">Direct hiring means direct payment</div>
+  </div>
+  <div class="card abs" data-at="0.03" data-a="left" style="left:110px; top:280px; width:800px; height:520px; padding:40px; background:#fbf3f2;">
+    <div class="kicker" style="color:var(--rd)">Today</div>
+    <div class="pay"><span>Hirer pays</span><b>₹1,200</b></div>
+    <div class="pay"><span>Agent keeps</span><b style="color:var(--rd)">− ₹300–400</b></div>
+    <div class="pay" style="border:none;"><span>Worker gets</span><b style="color:var(--am)">~₹800</b></div>
+  </div>
+  <div class="card abs" data-at="0.2" data-a="right" style="left:1010px; top:280px; width:800px; height:520px; padding:40px; background:#eef8f2; border:3px solid var(--g);">
+    <div class="kicker">With Adhithi Thozhilali</div>
+    <div class="pay"><span>Hirer pays</span><b>₹1,200</b></div>
+    <div class="pay"><span>Middleman</span><b style="color:var(--g)">₹0</b></div>
+    <div class="pay" style="border:none;"><span>Worker gets <small>to own bank / UPI</small></span><b style="color:var(--g); font-size:64px;">₹1,200</b></div>
+  </div>
+  <style>.pay { display:flex; justify-content:space-between; align-items:center; padding:26px 0; border-bottom:2px dashed rgba(0,0,0,.1); font-size:30px; } .pay b { font-size:52px; font-weight:900; } .pay small { display:block; font-size:19px; color:var(--mut); }</style>
+  <div class="abs row" style="left:110px; right:110px; top:850px; justify-content:center; gap:24px;">
+    <span class="pill" data-at="0.52" data-a="pop" style="background:#e7eef9; color:var(--bl); font-size:26px; padding:14px 24px;">⚖️ Minimum wage set by Labour Department</span>
+    <span class="pill" data-at="0.66" data-a="pop" style="background:#eef1ef; font-size:26px; padding:14px 24px;">👁 Both sides see exactly what is paid</span>
+  </div>
+  <div class="abs" data-at="0.84" data-a="pop" style="left:0; right:0; top:960px; text-align:center; font-size:40px; font-weight:900; color:var(--g);">Nobody takes a cut in the middle.</div>
+</div></section>
+
+<!-- ============ S9: GRIEVANCE ============ -->
+<section class="scene" id="s9"><div class="stage">
+  <div class="abs" style="left:110px; top:80px;">
+    <div class="kicker" data-at="0" data-a="up">Grievance cell</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">A voice for both sides</div>
+  </div>
+  <div class="abs" style="left:110px; top:270px; width:520px; display:flex; flex-direction:column; gap:26px;">
+    <div class="card" data-at="0.1" data-a="left" style="padding:28px;">
+      <div class="row" style="gap:14px;"><span style="font-size:36px;">👷</span><div style="font-size:18px; font-weight:700; color:var(--am); letter-spacing:1.5px;">FROM A WORKER</div></div>
+      <div style="font-size:28px; font-weight:800; margin-top:10px;">"Wages not paid for 3 days"</div>
+      <div style="font-size:19px; color:var(--mut); margin-top:6px;">Also: harassment · unsafe work</div>
+    </div>
+    <div class="card" data-at="0.27" data-a="left" style="padding:28px;">
+      <div class="row" style="gap:14px;"><span style="font-size:36px;">🏠</span><div style="font-size:18px; font-weight:700; color:var(--bl); letter-spacing:1.5px;">FROM A HIRER</div></div>
+      <div style="font-size:28px; font-weight:800; margin-top:10px;">"Worker misbehaved"</div>
+      <div style="font-size:19px; color:var(--mut); margin-top:6px;">Also: misconduct · theft</div>
+    </div>
+  </div>
+  <div class="card abs" data-at="0.36" data-a="up" style="left:700px; top:270px; width:1110px; padding:36px;">
+    <div class="row" style="justify-content:space-between;"><div style="font-size:28px; font-weight:800;">Ticket GRV-20931 · Unpaid wages</div><span class="pill warn">⏱ SLA <span id="sla">72:00:00</span></span></div>
+    <div class="row" style="margin-top:44px; justify-content:space-between;">
+      <div class="esc" data-at="0.42" data-a="pop"><div class="icon" style="background:#fdf0dc; margin:0 auto;">📨</div>Raised<small>tracked by both</small></div>
+      <div class="earr" data-at="0.5" data-a="fade">→</div>
+      <div class="esc" data-at="0.52" data-a="pop"><div class="icon" style="background:#e3f1ea; margin:0 auto;">🧑‍⚖️</div>Labour Officer<small>assigned</small></div>
+      <div class="earr" data-at="0.6" data-a="fade">→</div>
+      <div class="esc" data-at="0.62" data-a="pop"><div class="icon" style="background:#e7eef9; margin:0 auto;">🏛️</div>District Labour Officer<small>auto-escalated</small></div>
+      <div class="earr" data-at="0.7" data-a="fade">→</div>
+      <div class="esc" data-at="0.72" data-a="pop"><div class="icon" style="background:#f9e6e3; margin:0 auto;">🚓</div>Police<small>if criminal</small></div>
+    </div>
+  </div>
+  <style>.esc { text-align:center; width:220px; font-size:24px; font-weight:800; } .esc .icon { margin-bottom:14px; } .esc small { display:block; font-size:18px; color:var(--mut); font-weight:500; margin-top:4px; } .earr { font-size:44px; color:#c9cfcb; margin-top:-50px; }</style>
+  <div class="card abs row" data-at="0.86" data-a="up" style="left:700px; top:720px; width:1110px; padding:30px 36px; gap:30px;">
+    <div style="font-size:44px; color:#e8a400; letter-spacing:4px;">★★★★★</div>
+    <div><div style="font-size:30px; font-weight:800;">Two-way ratings</div><div style="font-size:21px; color:var(--mut);">Workers rate hirers, hirers rate workers: both stay accountable</div></div>
+  </div>
+</div></section>
+
+<!-- ============ S10: ARCHITECTURE ============ -->
+<section class="scene" id="s10" style="background:#f6f7f4;"><div class="stage" id="s10stage">
+  <img src="../docs/diagrams/architecture.png" style="position:absolute; left:0; top:0; width:1920px; height:1080px;">
+  <div id="hl" style="position:absolute; border:4px solid #e8912d; border-radius:16px; box-shadow:0 0 0 3000px rgba(14,30,22,0);"></div>
+  <div id="hl2" style="position:absolute; border:4px solid #c8443a; border-radius:12px; opacity:0;"></div>
+  <div id="cap" style="position:absolute; left:50%; transform:translateX(-50%); bottom:26px; background:#1d2421; color:#fff; font-size:30px; font-weight:700; padding:16px 32px; border-radius:16px; white-space:nowrap; opacity:0;"></div>
+</div></section>
+
+<!-- ============ S11: DATA & PROTOTYPE ============ -->
+<section class="scene" id="s11"><div class="stage">
+  <div class="abs" style="left:110px; top:70px;">
+    <div class="kicker" data-at="0" data-a="up">Data &amp; prototype</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">Mock today, real government APIs tomorrow</div>
+  </div>
+  <div class="abs" style="left:110px; top:250px; width:800px; display:flex; flex-direction:column; gap:14px;" id="adapters">
+    <div class="adp" data-at="0.02" data-a="left"><div><b>Aadhaar eKYC</b><span>UIDAI · identity</span></div><span class="tag sw">MOCK</span></div>
+    <div class="adp" data-at="0.07" data-a="left"><div><b>CCTNS / ICJS</b><span>crime records · Kerala Police</span></div><span class="tag sw">MOCK</span></div>
+    <div class="adp" data-at="0.12" data-a="left"><div><b>Home-state police</b><span>origin verification</span></div><span class="tag sw">MOCK</span></div>
+    <div class="adp" data-at="0.17" data-a="left"><div><b>e-Shram</b><span>national unorganised-worker DB</span></div><span class="tag sw">MOCK</span></div>
+    <div class="adp" data-at="0.22" data-a="left"><div><b>UPI · Bank · DBT</b><span>direct wage payout</span></div><span class="tag sw">MOCK</span></div>
+    <div class="adp" data-at="0.27" data-a="left"><div><b>SMS · WhatsApp · IVR</b><span>alerts in worker's language</span></div><span class="tag sw">MOCK</span></div>
+  </div>
+  <style>
+    .adp { display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius:16px; padding:18px 26px; box-shadow:0 4px 18px rgba(20,40,30,.07); }
+    .adp b { font-size:27px; display:block; } .adp span { font-size:19px; color:var(--mut); }
+    .adp .tag { font-size:18px; padding:8px 16px; }
+    .tag.sw { background:#fde2c4; color:#8a4b00; }
+    .tag.real { background:var(--g) !important; color:#fff !important; }
+  </style>
+  <div class="card abs" data-at="0.44" data-a="up" style="left:990px; top:250px; width:820px; height:690px; padding:36px; overflow:hidden;">
+    <div style="font-size:16px; font-weight:700; letter-spacing:2px; color:var(--g); text-transform:uppercase;">Prototype dataset · fake, generated</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px 30px; margin-top:22px; width:440px;">
+      <div class="stat" data-at="0.47" data-a="up"><b data-count="2000" data-cdur="1.6">0</b><span>workers</span></div>
+      <div class="stat" data-at="0.52" data-a="up"><b data-count="14" data-cdur="1">0</b><span>districts</span></div>
+      <div class="stat" data-at="0.57" data-a="up"><b data-count="300" data-cdur="1.2">0</b><span>hirers</span></div>
+      <div class="stat" data-at="0.61" data-a="up"><b data-count="20" data-cdur="1">0</b><span>agencies</span></div>
+      <div class="stat" data-at="0.65" data-a="up"><b data-count="50" data-cdur="1">0</b><span>police stations</span></div>
+    </div>
+    <div class="pill bad" data-at="0.72" data-a="pop" style="position:absolute; left:36px; bottom:36px; font-size:22px;">🚫 No real personal data</div>
+    <svg id="kmap2" class="abs" style="right:20px; top:30px;" width="360" height="630" viewBox="-20 -20 460 760"></svg>
+  </div>
+  <style>.stat b { font-size:58px; font-weight:900; display:block; letter-spacing:-1px; } .stat span { font-size:21px; color:var(--mut); }</style>
+  <div class="abs row" data-at="0.82" data-a="up" style="left:110px; top:880px; width:800px; gap:16px; background:var(--g); color:#fff; border-radius:16px; padding:20px 26px;">
+    <span style="font-size:30px;">🔁</span><span style="font-size:25px; font-weight:700;">Pilot: swap each mock adapter for the real government API</span>
+  </div>
+</div></section>
+
+<!-- ============ S12: PRIVACY ============ -->
+<section class="scene" id="s12"><div class="stage">
+  <div class="abs" style="left:0; right:0; top:90px; text-align:center;">
+    <div class="kicker" data-at="0" data-a="up">Privacy by design</div>
+    <div class="h2" data-at="0.01" data-a="up" style="margin-top:10px;">Safe for hirers, fair to workers</div>
+  </div>
+  <div class="abs row" style="left:110px; right:110px; top:300px; gap:30px; align-items:stretch;">
+    <div class="card pv" data-at="0.05" data-a="up"><div class="icon" style="background:#e3f1ea;">🔒</div><b>Masked Aadhaar</b><span>Hirers see only <code>XXXX XXXX 4821</code> and a simple <i>Police verified</i> status</span></div>
+    <div class="card pv" data-at="0.3" data-a="up"><div class="icon" style="background:#e7eef9;">🛡️</div><b>Police-only details</b><span>Full identity and case details visible only to authorised officers</span></div>
+    <div class="card pv" data-at="0.55" data-a="up"><div class="icon" style="background:#fdf0dc;">📜</div><b>Every access logged</b><span>Append-only audit log of who viewed what, and when</span></div>
+  </div>
+  <style>.pv { flex:1; padding:40px; } .pv b { display:block; font-size:34px; margin-top:26px; } .pv span { display:block; font-size:24px; color:var(--mut); margin-top:12px; line-height:1.4; } .pv code { font-family:"JetBrains Mono"; color:var(--ink); font-size:22px; }</style>
+  <div class="abs row" style="left:0; right:0; top:820px; justify-content:center; gap:24px;">
+    <span class="pill" data-at="0.75" data-a="pop" style="background:#1d2421; color:#fff; font-size:26px; padding:16px 28px;">Aadhaar Act compliant</span>
+    <span class="pill" data-at="0.8" data-a="pop" style="background:#1d2421; color:#fff; font-size:26px; padding:16px 28px;">Digital Personal Data Protection Act, 2023</span>
+  </div>
+</div></section>
+
+<!-- ============ S13: ROLL-OUT & CLOSE ============ -->
+<section class="scene dark" id="s13"><div class="stage">
+  <div id="s13a" class="abs" style="inset:0;">
+    <div class="abs" style="left:0; right:0; top:150px; text-align:center;">
+      <div class="kicker" data-at="0" data-a="up">Roll-out plan</div>
+    </div>
+    <div class="abs" style="left:160px; right:160px; top:470px; height:6px; background:rgba(255,255,255,.15); border-radius:3px;"><div id="tlbar" style="height:100%; width:0; background:#8fe0b4; border-radius:3px;"></div></div>
+    <div class="abs row" style="left:110px; right:110px; top:330px; justify-content:space-between;">
+      <div class="tl" data-at="0.02" data-a="up"><small>Now</small><b>Prototype</b><i></i><span>fake data · mock APIs</span></div>
+      <div class="tl" data-at="0.1" data-a="up"><small>Phase 1</small><b>Ernakulam pilot</b><i></i><span>real eKYC &amp; CCTNS</span></div>
+      <div class="tl" data-at="0.2" data-a="up"><small>Phase 2</small><b>All 14 districts</b><i></i><span>DBT · IVR · home-state links</span></div>
+      <div class="tl" data-at="0.3" data-a="up"><small>Phase 3</small><b>Mandatory</b><i></i><span>by Government Order</span></div>
+    </div>
+  </div>
+  <style>.tl { width:380px; text-align:center; } .tl small { display:block; font-size:20px; color:#8fe0b4; font-weight:700; letter-spacing:2px; text-transform:uppercase; } .tl b { display:block; font-size:38px; margin-top:8px; } .tl i { display:block; width:30px; height:30px; border-radius:50%; background:#8fe0b4; margin:28px auto 26px; border:6px solid #0e2419; box-shadow:0 0 0 3px #8fe0b4; } .tl span { font-size:22px; color:#9fc9b2; }</style>
+  <div id="s13b" class="abs" style="inset:0; opacity:0; text-align:center;">
+    <div style="margin-top:220px; font-size:130px; font-weight:900; letter-spacing:-3px;">Adhithi <span style="color:#8fe0b4">Thozhilali</span></div>
+    <div style="margin-top:50px; display:flex; flex-direction:column; gap:20px; align-items:center;">
+      <div data-at="0.55" data-a="up" style="font-size:42px; font-weight:700;">🏠 Safer homes for Kerala</div>
+      <div data-at="0.66" data-a="up" style="font-size:42px; font-weight:700;">💰 Fair wages for every worker</div>
+      <div data-at="0.77" data-a="up" style="font-size:42px; font-weight:700;">🛡️ A clear view for the police</div>
+    </div>
+    <div data-at="0.92" data-a="up" style="margin-top:70px; font-size:34px; color:#8fe0b4; font-weight:700; letter-spacing:4px; text-transform:uppercase;">Thank you</div>
+  </div>
+</div></section>
+
+<div class="brand" id="brand"><b>Adhithi Thozhilali</b> · Prototype proposal</div>
+<div id="progress"></div>
+</div>
+
+<script>
+const SC = [ ['s1',0], ['s2',16.8], ['s3',47.1], ['s4',64.2], ['s5',84.4], ['s6',111.4], ['s7',139.8],
+  ['s8',154.4], ['s9',169.0], ['s10',188.1], ['s11',234.7], ['s12',261.5], ['s13',278.8] ];
+const AUDIO_END = 294.9, END = 297.5;
+window.VIDEO_END = END;
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut = p => 1-Math.pow(1-clamp(p),3);
+const easeIO = p => { p=clamp(p); return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; };
+const backOut = p => { p=clamp(p); const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2); };
+const lerp=(a,b,p)=>a+(b-a)*p;
+
+// ---------- seeded RNG ----------
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+// ---------- Kerala outline (illustrative) ----------
+const KER = [[74.86,12.78],[74.95,12.55],[75.1,12.25],[75.25,12.0],[75.4,11.8],[75.55,11.55],[75.75,11.3],[75.85,11.05],[75.92,10.8],[76.05,10.5],[76.17,10.25],[76.24,9.98],[76.3,9.7],[76.35,9.45],[76.45,9.15],[76.55,8.92],[76.7,8.7],[76.9,8.5],[77.07,8.33],[77.17,8.29],
+ [77.2,8.45],[77.15,8.7],[77.25,8.9],[77.2,9.15],[77.25,9.45],[77.2,9.6],[77.3,9.85],[77.25,10.05],[77.35,10.25],[77.2,10.4],[76.95,10.45],[76.85,10.7],[76.75,10.85],[76.85,11.0],[76.6,11.2],[76.4,11.45],[76.45,11.65],[76.2,11.8],[75.95,11.95],[75.75,12.1],[75.55,12.3],[75.4,12.5],[75.15,12.7],[75.0,12.82]];
+const K=150, px=([lo,la])=>[(lo-74.7)*K,(12.9-la)*K];
+const KP = KER.map(px);
+function inPoly(x,y,P){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [xi,yi]=P[i],[xj,yj]=P[j]; if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; }
+const CITIES = [[76.48,10.11,9,'Perumbavoor'],[76.29,9.98,7,'Kochi'],[76.95,8.52,5,'Thiruvananthapuram'],[75.8,11.25,5,'Kozhikode'],[76.21,10.52,4,'Thrissur'],[76.6,8.9,3,'Kollam'],[75.37,11.87,3,'Kannur'],[76.65,10.78,3,'Palakkad'],[76.52,9.59,3,'Kottayam'],[76.07,11.05,3,'Malappuram'],[75.0,12.5,2,'Kasaragod'],[76.08,11.6,1.5,'Wayanad'],[76.97,9.85,1.5,'Idukki'],[76.78,9.27,1.5,'Pathanamthitta'],[76.34,9.5,2,'Alappuzha']];
+function gauss(r){ return Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r()); }
+function buildMap(svg, n, seed, labels){
+  const r=rng(seed); const NS='http://www.w3.org/2000/svg';
+  const poly=document.createElementNS(NS,'polygon'); poly.setAttribute('points',KP.map(p=>p.join(',')).join(' '));
+  poly.setAttribute('fill', labels?'rgba(143,224,180,.10)':'#e3f1ea'); poly.setAttribute('stroke', labels?'#8fe0b4':'#1f7a4d'); poly.setAttribute('stroke-width','3'); poly.setAttribute('stroke-linejoin','round');
+  svg.appendChild(poly);
+  const tot=CITIES.reduce((s,c)=>s+c[2],0); const dots=[];
+  while(dots.length<n){ let u=r()*tot, c=CITIES[0]; for(const cc of CITIES){ if((u-=cc[2])<=0){c=cc;break;} }
+    const [x0,y0]=px(c); const x=x0+gauss(r)*22, y=y0+gauss(r)*22; if(!inPoly(x,y,KP)) continue;
+    const d=document.createElementNS(NS,'circle'); d.setAttribute('cx',x); d.setAttribute('cy',y); d.setAttribute('r',labels?4.2:3.6);
+    d.setAttribute('fill', labels?'#ffcf8a':'#1f7a4d'); d.setAttribute('opacity',0); svg.appendChild(d); dots.push(d); }
+  if(labels){ for(const c of [CITIES[2],CITIES[3],CITIES[0]]){ const [x,y]=px(c); const t=document.createElementNS(NS,'text');
+    const tv=c[3]==='Thiruvananthapuram'; t.setAttribute('x', tv? x-24 : x+34); t.setAttribute('y', tv? y+10 : y+6); if(tv) t.setAttribute('text-anchor','end'); t.setAttribute('fill','#cfe9da'); t.setAttribute('font-size','22'); t.setAttribute('font-weight','600'); t.setAttribute('font-family','Inter'); t.textContent=c[3]; t.setAttribute('class','mlabel'); t.setAttribute('opacity',0); svg.appendChild(t);} }
+  return dots;
+}
+const dots1 = buildMap(document.getElementById('kmap1'), 420, 7, true);
+const dots2 = buildMap(document.getElementById('kmap2'), 520, 11, false);
+
+// ---------- QR (decorative) ----------
+(function(){ const s=document.getElementById('qr'), N=25, c=134/N, r=rng(42), NS='http://www.w3.org/2000/svg'; let h='';
+  const fin=(x,y)=>{ h+=`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#111"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="#111"/>`; };
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){ const inF=(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9); if(!inF && r()<.5) h+=`<rect x="${x*c}" y="${y*c}" width="${c+.3}" height="${c+.3}" fill="#111"/>`; }
+  fin(0,0); fin(N-7,0); fin(0,N-7); s.innerHTML=h; })();
+
+// ---------- Kochi stylised map ----------
+(function(){ const s=document.getElementById('mapsvg'); const r=rng(5); let h='';
+  h+=`<path d="M0 0 L230 0 C200 120 260 200 210 300 C170 380 240 470 190 610 L0 610 Z" fill="#cfe3ef"/>`;
+  h+=`<path d="M300 0 C330 150 280 260 340 360 C380 430 330 520 360 610" stroke="#cfe3ef" stroke-width="26" fill="none"/>`;
+  const roads=[[240,80,1000,140],[230,320,1000,260],[260,520,1000,560],[480,0,520,610],[720,0,760,610],[900,0,860,610],[350,200,980,420]];
+  for(const [a,b,c,d] of roads) h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`;
+  for(let i=0;i<14;i++){ const x=260+r()*700, y=20+r()*560; h+=`<rect x="${x}" y="${y}" width="${40+r()*60}" height="${30+r()*40}" rx="6" fill="#e2e6dc"/>`; }
+  h+=`<text x="40" y="300" font-family="Inter" font-size="22" fill="#7b9db3" font-weight="600">Vembanad</text>`;
+  h+=`<circle id="radius" cx="600" cy="310" r="240" fill="rgba(31,122,77,.08)" stroke="#1f7a4d" stroke-dasharray="10 8" stroke-width="2.5" opacity="0"/>`;
+  const pins=[[470,210,'f'],[690,190,'f'],[560,420,'m'],[760,380,'f'],[420,360,'m'],[650,500,'f'],[800,250,'m'],[530,150,'f'],[720,450,'f'],[380,470,'m'],[850,420,'m']];
+  pins.forEach(([x,y,g],i)=>{ const col=g==='f'?'#1f7a4d':'#9aa7a0'; h+=`<g class="pin" data-i="${i}" opacity="0" transform="translate(${x},${y})"><path d="M0 0 C-16 -22 -16 -42 0 -42 C16 -42 16 -22 0 0Z" fill="${col}"/><circle cx="0" cy="-29" r="6" fill="#fff"/></g>`; });
+  h+=`<g id="me" opacity="0"><circle cx="600" cy="310" r="16" fill="#2b5797" stroke="#fff" stroke-width="5"/><text x="626" y="318" font-family="Inter" font-size="22" font-weight="700" fill="#2b5797">You · Kadavanthra</text></g>`;
+  s.innerHTML=h; })();
+
+// ---------- team grid ----------
+(function(){ const t=document.getElementById('team'); const r=rng(3); const f=['👨🏽','👩🏽','👨🏾','👩🏾','👨🏻','🧔🏽']; for(let i=0;i<40;i++){ const d=document.createElement('div'); d.className='tm'; d.textContent=f[Math.floor(r()*f.length)]; t.appendChild(d);} })();
+document.head.insertAdjacentHTML('beforeend','<style>.tm{height:62px;border-radius:14px;background:#e3f1ea;display:flex;align-items:center;justify-content:center;font-size:36px;opacity:0;}</style>');
+
+// ---------- typed text ----------
+const TYPED = 'House cleaning · Today · Female preferred · within 5 km';
+
+// ---------- arch highlight steps ----------
+const FULL=[0,0,1920,1080];
+const ARCH = [
+  [0.00, FULL, 0, ''],
+  [0.05, [32,258,1434,168], .55, 'Frontend: one Next.js app, role-based areas'],
+  [0.22, [32,258,1434,168], .55, 'Worker PWA: low-cost phones, slow networks'],
+  [0.36, [32,436,1434,60], .55, 'Secure API gateway: Python FastAPI · OTP · roles'],
+  [0.53, [32,506,1434,272], .55, 'Backend modules'],
+  [0.69, [32,787,1434,60], .55, 'Background tasks: Celery + Redis'],
+  [0.75, [32,857,1434,169], .55, 'PostgreSQL + PostGIS for location search'],
+  [0.83, [458,869,253,145], .55, 'Encrypted Aadhaar Data Vault'],
+  [0.92, [1198,869,252,145], .55, 'Audit log: every profile view recorded'],
+];
+
+// ---------- render ----------
+function render(t){
+  const brand=document.getElementById('brand');
+  document.getElementById('progress').style.width = (clamp(t/AUDIO_END)*1920)+'px';
+  for(let i=0;i<SC.length;i++){
+    const [id,st]=SC[i]; const en = i+1<SC.length?SC[i+1][1]:END; const dur = (i+1<SC.length?SC[i+1][1]:AUDIO_END)-st;
+    const el=document.getElementById(id);
+    const vis = t>=st && t<en+0.6;
+    if(!vis){ el.style.display='none'; continue; }
+    el.style.display='block';
+    const lt=t-st;
+    el.style.opacity = i===0 ? clamp(t/0.6) : easeIO(lt/0.6);
+    if(i===SC.length-1) el.style.opacity = Math.min(+el.style.opacity, clamp((END-t)/1.2));
+    el.style.zIndex = i+1;
+    const stg=el.querySelector('.stage'); if(id!=='s10') stg.style.transform=`scale(${1+0.025*clamp(lt/(en-st))})`;
+    el.querySelectorAll('[data-at]').forEach(e=>{
+      const at=parseFloat(e.dataset.at)*dur; const p=(lt-at)/0.7; const a=e.dataset.a||'fade';
+      let o=easeOut(p), tr='';
+      if(a==='up') tr=`translateY(${(1-easeOut(p))*34}px)`;
+      else if(a==='left') tr=`translateX(${-(1-easeOut(p))*50}px)`;
+      else if(a==='right') tr=`translateX(${(1-easeOut(p))*50}px)`;
+      else if(a==='scale') tr=`scale(${0.92+0.08*easeOut(p)})`;
+      else if(a==='pop') { tr=`scale(${p<=0?0.6:0.6+0.4*backOut(p)})`; o=clamp(p*2); }
+      if(e.dataset.out){ o*=1-clamp((lt-parseFloat(e.dataset.out)*dur)/0.5); }
+      e.style.opacity=o; e.style.transform=tr;
+    });
+    el.querySelectorAll('[data-count]').forEach(e=>{
+      const host=e.closest('[data-at]'); const at=parseFloat(host.dataset.at)*dur; const p=easeOut((lt-at)/parseFloat(e.dataset.cdur));
+      e.textContent=Math.round(parseFloat(e.dataset.count)*p).toLocaleString('en-IN');
+    });
+    (HOOKS[id]||(()=>{}))(lt,dur,el);
+  }
+  brand.style.opacity = (t<2 || t>279.5) ? 0 : (t>188.1 && t<235.2 ? 0 : 1);
+  brand.style.color = '';
+}
+const HOOKS = {
+  s1(lt,dur){ const n=dots1.length; dots1.forEach((d,i)=>{ const at=0.6+ (i/n)*8; d.setAttribute('opacity', clamp((lt-at)/0.4)*0.9); });
+    document.querySelectorAll('#kmap1 .mlabel').forEach(l=>l.setAttribute('opacity', clamp((lt-5)/1))); },
+  s4(lt,dur){ const sw=clamp((lt-0.55*dur)/0.6); document.getElementById('ps-lang').style.opacity=1-sw; document.getElementById('ps-kyc').style.opacity=sw;
+    document.getElementById('lang-bn').classList.toggle('sel', lt>0.1*dur); },
+  s5(lt,dur){ const b=document.getElementById('scanbeam'); const s=0.74*dur; const p=(lt-s)/1.6; b.style.opacity = p>0&&p<1?1:0; b.style.top=(120+Math.sin(clamp(p)*Math.PI*2)*70+70)+'px'; },
+  s6(lt,dur){ const s=0.05*dur, e=0.33*dur; const n=Math.floor(clamp((lt-s)/(e-s))*TYPED.length); document.getElementById('typed').textContent=TYPED.slice(0,n);
+    document.getElementById('caret').style.opacity = (Math.floor(lt*2)%2===0 || n<TYPED.length)?1:0;
+    const m=0.4*dur; document.getElementById('me').setAttribute('opacity', clamp((lt-m+0.8)/0.5)); document.getElementById('radius').setAttribute('opacity', clamp((lt-m)/0.6));
+    document.querySelectorAll('#mapsvg .pin').forEach(p=>{ const i=+p.dataset.i; const q=clamp((lt-m-0.3-i*0.12)/0.4); const [x,y]=p.getAttribute('transform').match(/[\d.]+/g); p.setAttribute('opacity',q); p.setAttribute('transform',`translate(${x},${y}) scale(${0.5+0.5*backOut(q)})`); });
+    const bk=document.getElementById('bookbtn'); const bp=lt-0.91*dur; if(bp>0&&bp<0.4) bk.style.transform='scale(0.95)'; if(bp>0) bk.style.background='#155c39'; else bk.style.background=''; },
+  s7(lt,dur){ const s=0.36*dur, e=0.58*dur; const n=Math.floor(clamp((lt-s)/(e-s))*40); document.querySelectorAll('#team .tm').forEach((d,i)=>{ d.style.opacity = i<n?1:0.0; d.style.background = i<n ? '#dcf3e6':'#eef1ef'; });
+    document.getElementById('teamcount').textContent = n+' / 40'; },
+  s9(lt,dur){ const s=0.36*dur; const secs=Math.max(0, 72*3600 - Math.max(0,lt-s)*1800); const hh=Math.floor(secs/3600), mm=Math.floor(secs%3600/60), ss=Math.floor(secs%60);
+    document.getElementById('sla').textContent=[hh,mm,ss].map(v=>String(v).padStart(2,'0')).join(':'); },
+  s10(lt,dur){ let k=0; for(let i=0;i<ARCH.length;i++) if(lt>=ARCH[i][0]*dur) k=i;
+    const cur=ARCH[k], prev=ARCH[Math.max(0,k-1)]; const p=easeIO((lt-cur[0]*dur)/0.8);
+    const r=cur[1].map((v,j)=>lerp(prev[1][j],v,p)); const dim=lerp(prev[2],cur[2],p);
+    const hl=document.getElementById('hl'); hl.style.left=r[0]+'px'; hl.style.top=r[1]+'px'; hl.style.width=r[2]+'px'; hl.style.height=r[3]+'px';
+    hl.style.boxShadow=`0 0 0 3000px rgba(14,30,22,${dim})`; hl.style.borderColor = `rgba(232,145,45,${dim>0.05?1:0})`;
+    const cap=document.getElementById('cap'); cap.textContent=cur[3]; const cp=clamp((lt-cur[0]*dur-0.3)/0.5); cap.style.opacity = cur[3]? cp:0;
+    cap.style.top = (r[1]>540 ? 120 : 960)+'px'; cap.style.bottom='auto';
+    const st=document.getElementById('s10stage'); const z=1+0.04*clamp(lt/dur); st.style.transform=`scale(${z})`; },
+  s11(lt,dur){ dots2.forEach((d,i)=>{ const at=0.47*dur+ (i/dots2.length)*4; d.setAttribute('opacity', clamp((lt-at)/0.4)*0.8); });
+    document.querySelectorAll('#adapters .tag').forEach((tg,i)=>{ tg.classList.toggle('real', lt>0.84*dur+i*0.25); tg.textContent = lt>0.84*dur+i*0.25 ? 'REAL' : 'MOCK'; }); },
+  s13(lt,dur){ document.getElementById('tlbar').style.width = (easeIO((lt-0.02*dur)/(0.33*dur))*100)+'%';
+    const sw=easeIO((lt-0.43*dur)/0.8); document.getElementById('s13a').style.opacity=1-sw; document.getElementById('s13b').style.opacity=sw; },
+};
+window.render = render;
+render(0);
+</script>
+</body>
+</html>
